@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 11%{?dist}
+Release: 18%{?dist}
 Epoch: 1
 
 License: BSD
@@ -63,6 +63,9 @@ Patch26: net-snmp-5.5-ber-int-size.patch
 Patch27: net-snmp-5.5-ber-int-size2.patch
 Patch28: net-snmp-5.7.2-hrStorage-fs.patch
 Patch29: net-snmp-5.7.2-btrfs.patch
+Patch30: net-snmp-5.7.2-trigger-crash.patch
+Patch31: net-snmp-5.5-python-retcodes.patch
+Patch32: net-snmp-5.7.2-icmp-mib.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -244,6 +247,9 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch27 -p1 -b .ber-int-size2
 %patch28 -p1 -b .hrStorage-fs
 %patch29 -p1 -b .btrfs
+%patch30 -p1 -b .trigger-crash
+%patch31 -p1 -b .python-retcodes
+%patch32 -p1 -b .icmp-mib
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -395,8 +401,8 @@ install -m 755 -d $RPM_BUILD_ROOT/usr/include/net-snmp/agent/util_funcs
 install -m 644  agent/mibgroup/util_funcs/*.h $RPM_BUILD_ROOT/usr/include/net-snmp/agent/util_funcs
 
 # systemd stuff
-install -m 755 -d $RPM_BUILD_ROOT/%{_sysconfdir}/tmpfiles.d/
-install -m 644 %SOURCE9 $RPM_BUILD_ROOT/%{_sysconfdir}/tmpfiles.d/net-snmp.conf
+install -m 755 -d $RPM_BUILD_ROOT/%{_prefix}/lib/tmpfiles.d
+install -m 644 %SOURCE9 $RPM_BUILD_ROOT/%{_prefix}/lib/tmpfiles.d/net-snmp.conf
 install -m 755 -d $RPM_BUILD_ROOT/%{_unitdir}
 install -m 644 %SOURCE10 %SOURCE11 $RPM_BUILD_ROOT/%{_unitdir}/
 
@@ -472,7 +478,7 @@ rm -rf ${RPM_BUILD_ROOT}
 %dir %{_datadir}/snmp
 %{_datadir}/snmp/snmpconf-data
 %dir %{_localstatedir}/run/net-snmp
-%config(noreplace) %{_sysconfdir}/tmpfiles.d/net-snmp.conf
+%{_prefix}/lib/tmpfiles.d/net-snmp.conf
 %{_unitdir}/snmp*
 %config(noreplace) %{_sysconfdir}/sysconfig/snmpd
 %config(noreplace) %{_sysconfdir}/sysconfig/snmptrapd
@@ -539,7 +545,30 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
-* Wed Sep 11 2013 Jan Safranek <jsafrane@redhat.com>
+* Tue Mar  4 2014 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-18
+- Fixed buffer overflow in ICMP-MIB (#1072092)
+
+* Thu Feb 13 2014 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-17
+- fixed various error codes in Python module (#1064338)
+- fixed net-snmp-config.h header file (#1064437)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1:5.7.2-16
+- Mass rebuild 2014-01-24
+
+* Wed Jan 15 2014 Honza Horak <hhorak@redhat.com> - 1:5.7.2-15
+- Rebuild for mariadb-libs
+  Related: #1045013
+
+* Thu Jan  9 2014 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-14
+- move tmpfiles.d config file to /usr/lib (#881218)
+- fixed dashes in net-snmp-config.h (#1038642)
+- fixed snmpd crashing on monitor trigger evaluation (#1050971)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:5.7.2-13
+- Mass rebuild 2013-12-27
+
+* Thu Dec  5 2013 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-12
+- fixed clientaddrUsesPort option (#833015)
 - added support of btrfs to hrStorageTable (#1006758)
 
 * Mon Aug 12 2013 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-11

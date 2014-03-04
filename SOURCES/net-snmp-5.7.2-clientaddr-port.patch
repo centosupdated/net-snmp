@@ -102,11 +102,12 @@ diff -up net-snmp-5.7.2/snmplib/snmp_api.c.port net-snmp-5.7.2/snmplib/snmp_api.
 diff -up net-snmp-5.7.2/snmplib/transports/snmpUDPIPv4BaseDomain.c.port net-snmp-5.7.2/snmplib/transports/snmpUDPIPv4BaseDomain.c
 --- net-snmp-5.7.2/snmplib/transports/snmpUDPIPv4BaseDomain.c.port	2012-11-13 10:51:32.781812675 +0100
 +++ net-snmp-5.7.2/snmplib/transports/snmpUDPIPv4BaseDomain.c	2012-11-13 10:51:35.190801898 +0100
-@@ -183,7 +183,29 @@ netsnmp_udpipv4base_transport(struct soc
+@@ -183,8 +183,29 @@ netsnmp_udpipv4base_transport(struct soc
                                                NETSNMP_DS_LIB_CLIENT_ADDR);
          if (client_socket) {
              struct sockaddr_in client_addr;
 -            netsnmp_sockaddr_in2(&client_addr, client_socket, NULL);
+-            client_addr.sin_port = 0;
 +
 +            char *client_address = client_socket;
 +            int uses_port = netsnmp_ds_get_boolean(NETSNMP_DS_LIBRARY_ID,
@@ -130,9 +131,9 @@ diff -up net-snmp-5.7.2/snmplib/transports/snmpUDPIPv4BaseDomain.c.port net-snmp
 +                free(client_address);
 +            }
 +
-             client_addr.sin_port = 0;
              DEBUGMSGTL(("netsnmp_udpbase", "binding socket: %d\n", t->sock));
              rc = bind(t->sock, (struct sockaddr *)&client_addr,
+                   sizeof(struct sockaddr));
 commit 9e00fff692081e36c9d883fab7b6bd8881c670fc
 Author: Jan Safranek <jsafranek@users.sourceforge.net>
 Date:   Tue Aug 7 12:27:18 2012 +0200
