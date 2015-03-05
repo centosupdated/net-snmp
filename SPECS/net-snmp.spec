@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 18%{?dist}
+Release: 20%{?dist}
 Epoch: 1
 
 License: BSD
@@ -66,6 +66,11 @@ Patch29: net-snmp-5.7.2-btrfs.patch
 Patch30: net-snmp-5.7.2-trigger-crash.patch
 Patch31: net-snmp-5.5-python-retcodes.patch
 Patch32: net-snmp-5.7.2-icmp-mib.patch
+Patch33: net-snmp-5.7.2-ipCidrRouteTable-duplicates.patch
+Patch34: net-snmp-5.7.2-hrProcessorLoad-many-cpus.patch
+Patch35: net-snmp-5.5-mvfs.patch
+Patch36: net-snmp-5.7.2-clientaddr-error-msg.patch
+Patch37: net-snmp-5.7.2-proxy-getnext.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -250,6 +255,11 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch30 -p1 -b .trigger-crash
 %patch31 -p1 -b .python-retcodes
 %patch32 -p1 -b .icmp-mib
+%patch33 -p1 -b .ipCidrRouteTable-duplicates
+%patch34 -p1 -b .hrProcessorLoad-many-cpus
+%patch35 -p1 -b .mvfs
+%patch36 -p1 -b .clientaddr-error-msg
+%patch37 -p1 -b .proxy-getnext
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -517,7 +527,7 @@ rm -rf ${RPM_BUILD_ROOT}
 %{perl_vendorarch}/auto/Bundle/*SNMP*
 
 %files python
-%doc README
+%doc python/README
 %{python_sitearch}/*
 
 %files gui
@@ -545,6 +555,19 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Mon Jan 19 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-20
+- Fixed compiler warnings in previous build.
+
+* Fri Jan 16 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-19
+- Fixed not-increasing OIDs in IP-FORWARD-MIB::ipCidrRouteTable (#1172013)
+- Fixed HOST-RESOURCES-MIB::hrProcessorTable on machines with >100 CPUs
+  (#1070076)
+- skip 'mvfs' (ClearCase) when skipNFSInHostResources is enabled (#1086606)
+- Added clear error message when port specified in 'clientaddrr' config
+  option cannot be bound (#1086925)
+- fixed proxying of out-of-tree GETNEXT requests (#1087801)
+- use python/README to net-snmp-python subpackage (#1158391)
+
 * Tue Mar  4 2014 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-18
 - Fixed buffer overflow in ICMP-MIB (#1072092)
 
