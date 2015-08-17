@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 20%{?dist}
+Release: 20%{?dist}.1
 Epoch: 1
 
 License: BSD
@@ -71,6 +71,7 @@ Patch34: net-snmp-5.7.2-hrProcessorLoad-many-cpus.patch
 Patch35: net-snmp-5.5-mvfs.patch
 Patch36: net-snmp-5.7.2-clientaddr-error-msg.patch
 Patch37: net-snmp-5.7.2-proxy-getnext.patch
+Patch38: net-snmp-5.7.2-incomplete-parse.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -260,6 +261,7 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch35 -p1 -b .mvfs
 %patch36 -p1 -b .clientaddr-error-msg
 %patch37 -p1 -b .proxy-getnext
+%patch38 -p1 -b .incomplete-parse
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -555,6 +557,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Thu Jul 30 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-20.el7_1.1
+- Fixed parsing of invalid variables in incoming packets (#1248412)
+
 * Mon Jan 19 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-20
 - Fixed compiler warnings in previous build.
 
