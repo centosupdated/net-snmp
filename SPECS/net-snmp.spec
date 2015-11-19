@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 20%{?dist}.1
+Release: 24%{?dist}
 Epoch: 1
 
 License: BSD
@@ -71,7 +71,23 @@ Patch34: net-snmp-5.7.2-hrProcessorLoad-many-cpus.patch
 Patch35: net-snmp-5.5-mvfs.patch
 Patch36: net-snmp-5.7.2-clientaddr-error-msg.patch
 Patch37: net-snmp-5.7.2-proxy-getnext.patch
-Patch38: net-snmp-5.7.2-incomplete-parse.patch
+Patch38: net-snmp-5.7.2-extend-reload.patch
+Patch39: net-snmp-5.7.2-trap-vartypes.patch
+Patch40: net-snmp-5.5-storageUseNFS.patch
+Patch41: net-snmp-5.5-trap-forward-reqid.patch
+Patch42: net-snmp-5.5-hrStorage-31bits.patch
+Patch43: net-snmp-5.7.2-udp6-clientaddr.patch
+Patch44: net-snmp-5.7.2-smux-logging.patch
+Patch45: net-snmp-5.7.2-udpTable-index.patch
+Patch46: net-snmp-5.7.2-client-write-var.patch
+Patch47: net-snmp-5.7.2-smux-invalid-headers.patch
+Patch48: net-snmp-5.7.2-diskio-whitelist.patch
+Patch49: net-snmp-5.7.2-systemstats-ipv4.patch
+Patch50: net-snmp-5.7.2-incomplete-parse.patch
+Patch51: net-snmp-5.7.2-hrFSTable-read-write.patch
+Patch52: net-snmp-5.5-sensors-duplicate.patch
+Patch53: net-snmp-5.7.2-extend-close.patch
+Patch54: net-snmp-5.7.2-python-addr-size.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -261,7 +277,23 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch35 -p1 -b .mvfs
 %patch36 -p1 -b .clientaddr-error-msg
 %patch37 -p1 -b .proxy-getnext
-%patch38 -p1 -b .incomplete-parse
+%patch38 -p1 -b .extend-reload
+%patch39 -p1 -b .trap-vartypes
+%patch40 -p1 -b .storageUseNFS
+%patch41 -p1 -b .trap-forward-reqid
+%patch42 -p1 -b .hrStorage-31bits
+%patch43 -p1 -b .udp6-clientaddr
+%patch44 -p1 -b .smux-logging
+%patch45 -p1 -b .udpTable-index
+%patch46 -p1 -b .client-write-var
+%patch47 -p1 -b .smux-invalid-headers
+%patch48 -p1 -b .diskio-whitelist
+%patch49 -p1 -b .systemstats-ipv4
+%patch50 -p1 -b .incomplete-parse
+%patch51 -p1 -b .hrFSTable-read-write
+%patch52 -p1 -b .sensors-duplicate
+%patch53 -p1 -b .extend-close
+%patch54 -p1 -b .python-addr-size
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -557,8 +589,35 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
-* Thu Jul 30 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-20.el7_1.1
-- Fixed parsing of invalid variables in incoming packets (#1248412)
+* Tue Aug 18 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-24
+- Fixed lmSensorsTable not reporting sensors with duplicate names
+  (#1252053)
+- Fixed close() overhead of extend commands (#1252048)
+- Fixed out-of-bounds write in python code (#1252034)
+
+* Thu Jul 30 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-23
+- Fixed parsing of invalid variables in incoming packets (#1248414)
+- Fixed HOST-RESOURCES-MIB::hrFSAccess flag when read-only filesystem
+  becomes writable (#1241897)
+
+* Tue Jun 30 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-22
+- Fixed IP-MIB::ipSystemStatsInOctets and similar counters for IPv4
+  (#1235697)
+
+* Tue Jun 16 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-21
+- Fixed crash on reloading 'exec' configuration options (#1228893)
+- Fixed CVE-2014-3565, snmptrapd died when parsing certain traps (#1209361)
+- Fixed storageUseNFS functionality in hrStorageTable (#1193006)
+- Fixed forwarding of traps with RequestID=0 in snmptrapd (#1192511)
+- Fixed hrStorageTable to contain 31 bits integers (#1192221)
+- Fixed 'clientaddr' option for UDPv6 client messages (#1190679)
+- Fixed log level of SMUX messages (#1189393)
+- Fixed UDP-MIB::udpTable index on big-endian platforms (#1184433)
+- Fixed client utilities reporting 'read_config_store open failure on
+  /var/lib/net-snmp/snmpapp.conf' (#1151310)
+- Fixed snmpd crash when failed to parse SMUX message headers (#1140236)
+- Added 'diskio' option to snmpd.conf, it's possible to monitor only
+  selected devices in diskIOTable (#1092308)
 
 * Mon Jan 19 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-20
 - Fixed compiler warnings in previous build.
