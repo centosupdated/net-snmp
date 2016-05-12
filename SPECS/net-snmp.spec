@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 24%{?dist}
+Release: 24%{?dist}.1
 Epoch: 1
 
 License: BSD
@@ -88,6 +88,7 @@ Patch51: net-snmp-5.7.2-hrFSTable-read-write.patch
 Patch52: net-snmp-5.5-sensors-duplicate.patch
 Patch53: net-snmp-5.7.2-extend-close.patch
 Patch54: net-snmp-5.7.2-python-addr-size.patch
+Patch55: net-snmp-5.7.2-dot3-leak.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -294,6 +295,7 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch52 -p1 -b .sensors-duplicate
 %patch53 -p1 -b .extend-close
 %patch54 -p1 -b .python-addr-size
+%patch55 -p1 -b .dot3-leak
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -589,6 +591,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Fri Mar 18 2016 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-24.1
+- Fixed memory leak in ETHERLIKE-MIB (#1305933)
+
 * Tue Aug 18 2015 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-24
 - Fixed lmSensorsTable not reporting sensors with duplicate names
   (#1252053)
