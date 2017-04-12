@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 24%{?dist}.1
+Release: 24%{?dist}.2
 Epoch: 1
 
 License: BSD
@@ -89,6 +89,7 @@ Patch52: net-snmp-5.5-sensors-duplicate.patch
 Patch53: net-snmp-5.7.2-extend-close.patch
 Patch54: net-snmp-5.7.2-python-addr-size.patch
 Patch55: net-snmp-5.7.2-dot3-leak.patch
+Patch56: net-snmp-5.7.2-agentx-disconnect-crash-part2.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -296,6 +297,7 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch53 -p1 -b .extend-close
 %patch54 -p1 -b .python-addr-size
 %patch55 -p1 -b .dot3-leak
+%patch56 -p1 -b .agentx-disconnect-crash-part-2
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -591,6 +593,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Thu Mar 30 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-24.2
+- Fixed issue with agentx disconnect crash (#1437346)
+
 * Fri Mar 18 2016 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-24.1
 - Fixed memory leak in ETHERLIKE-MIB (#1305933)
 
