@@ -9,3 +9,4 @@ diff -urNp old/agent/mibgroup/agentx/master.c new/agent/mibgroup/agentx/master.c
 +        return 1;
      }
      requests = cache->requests;
+ 

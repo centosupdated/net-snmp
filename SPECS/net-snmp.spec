@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 24%{?dist}.2
+Release: 28%{?dist}
 Epoch: 1
 
 License: BSD
@@ -89,7 +89,13 @@ Patch52: net-snmp-5.5-sensors-duplicate.patch
 Patch53: net-snmp-5.7.2-extend-close.patch
 Patch54: net-snmp-5.7.2-python-addr-size.patch
 Patch55: net-snmp-5.7.2-dot3-leak.patch
-Patch56: net-snmp-5.7.2-agentx-disconnect-crash-part2.patch
+Patch56: net-snmp-5.7.2-max-msg-size.patch
+Patch57: net-snmp-5.7.2-response-too-long.patch
+Patch58: net-snmp-5.7.2-agentx-disconnect-crash-part2.patch
+Patch59: net-snmp-5.7.2-client-udp6.patch
+Patch60: net-snmp-5.7.2-ipAddress-faster-load.patch
+Patch61: net-snmp-5.7.2-large-fdset.patch
+Patch62: net-snmp-5.7.2-duplicate-ipAddress.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -178,6 +184,7 @@ Group: Development/Libraries
 Summary: The perl NET-SNMP module and the mib2c tool
 Requires: %{name}-libs = %{epoch}:%{version}-%{release}, perl
 Requires: %{name}-agent-libs = %{epoch}:%{version}-%{release}
+Requires: %{name}-devel = %{epoch}:%{version}-%{release}
 BuildRequires: perl
 
 %description perl
@@ -297,7 +304,13 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch53 -p1 -b .extend-close
 %patch54 -p1 -b .python-addr-size
 %patch55 -p1 -b .dot3-leak
-%patch56 -p1 -b .agentx-disconnect-crash-part-2
+%patch56 -p1 -b .max-msg-size
+%patch57 -p1 -b .response-too-long
+%patch58 -p1 -b .agentx-crash-part-2
+%patch59 -p1 -b .client-udp6
+%patch60 -p1 -b .ipAddress-faster-load
+%patch61 -p1 -b .large-fdset
+%patch62 -p1 -b .duplicate-ipAddress
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -593,8 +606,21 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
-* Thu Mar 30 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-24.2
-- Fixed issue with agentx disconnect crash (#1437346)
+* Wed Apr 26 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-28
+- Restored message about duplicate IP address (#1442962)
+
+* Mon Apr 03 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-27
+- Allow clients to use UDPv6 addresses without 'udp6:' prefix (#1326850)
+- snmpd: Speed up ipAddressTable loading. (#1327240)
+- Fixed net-snmp segfault in netsnmp_copy_fd_set_to_large_fd_set (#1327200)
+- Fixed issue with net-snmp-perl dependency on net-snmp-devel (#1438875)
+
+* Wed Mar 29 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-26
+- Fixed issue with agentx disconnet crash (#1404600)
+
+* Mon Jan 16 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-25
+- Fixed message buffer size (#1286693)
+- Fixed problem with snmp too long error message (#1324306)
 
 * Fri Mar 18 2016 Jan Safranek <jsafrane@redhat.com> - 1:5.7.2-24.1
 - Fixed memory leak in ETHERLIKE-MIB (#1305933)
