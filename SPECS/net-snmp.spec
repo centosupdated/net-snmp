@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 28%{?dist}
+Release: 28%{?dist}.1
 Epoch: 1
 
 License: BSD
@@ -96,6 +96,7 @@ Patch59: net-snmp-5.7.2-client-udp6.patch
 Patch60: net-snmp-5.7.2-ipAddress-faster-load.patch
 Patch61: net-snmp-5.7.2-large-fdset.patch
 Patch62: net-snmp-5.7.2-duplicate-ipAddress.patch
+Patch63: net-snmp-5.7.2-strstr.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -311,6 +312,7 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch60 -p1 -b .ipAddress-faster-load
 %patch61 -p1 -b .large-fdset
 %patch62 -p1 -b .duplicate-ipAddress
+%patch63 -p1 -b .strstr.patch
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -606,6 +608,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Wed Dec 13 2017 Pavel Zhukov <pzhukov@redhat.com> - 1:5.7.2-28.1
+- Resolves: #1525421 - fix strstr() crash
+
 * Wed Apr 26 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-28
 - Restored message about duplicate IP address (#1442962)
 
