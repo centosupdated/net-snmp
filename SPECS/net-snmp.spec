@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 28%{?dist}.1
+Release: 32%{?dist}
 Epoch: 1
 
 License: BSD
@@ -96,7 +96,11 @@ Patch59: net-snmp-5.7.2-client-udp6.patch
 Patch60: net-snmp-5.7.2-ipAddress-faster-load.patch
 Patch61: net-snmp-5.7.2-large-fdset.patch
 Patch62: net-snmp-5.7.2-duplicate-ipAddress.patch
-Patch63: net-snmp-5.7.2-strstr.patch
+Patch63: net-snmp-5.5-SCTP-parser.patch
+Patch64: net-snmp-5.7.2-strstr.patch
+Patch66: net-snmp-5.7.2-documentation.patch
+Patch67: net-snmp-5.7.2-iterator-fix.patch
+Patch68: net-snmp-5.7.2-autofs.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -158,6 +162,7 @@ package.
 %package devel
 Group: Development/Libraries
 Summary: The development environment for the NET-SNMP project
+Requires: %{name} = %{epoch}:%{version}-%{release}
 Requires: %{name}-libs = %{epoch}:%{version}-%{release}
 Requires: %{name}-agent-libs = %{epoch}:%{version}-%{release}
 Requires: elfutils-devel, rpm-devel, elfutils-libelf-devel, openssl-devel
@@ -183,9 +188,9 @@ packages installed.
 %package perl
 Group: Development/Libraries
 Summary: The perl NET-SNMP module and the mib2c tool
+Requires: %{name} = %{epoch}:%{version}-%{release}
 Requires: %{name}-libs = %{epoch}:%{version}-%{release}, perl
 Requires: %{name}-agent-libs = %{epoch}:%{version}-%{release}
-Requires: %{name}-devel = %{epoch}:%{version}-%{release}
 BuildRequires: perl
 
 %description perl
@@ -312,7 +317,11 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch60 -p1 -b .ipAddress-faster-load
 %patch61 -p1 -b .large-fdset
 %patch62 -p1 -b .duplicate-ipAddress
-%patch63 -p1 -b .strstr.patch
+%patch63 -p1 -b .SCTP-parser.patch
+%patch64 -p1 -b .strstr.patch
+%patch66 -p1 -b .documentation
+%patch67 -p1 -b .iteratorpatch
+%patch68 -p1 -b .autofspatch
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -545,6 +554,8 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_unitdir}/snmp*
 %config(noreplace) %{_sysconfdir}/sysconfig/snmpd
 %config(noreplace) %{_sysconfdir}/sysconfig/snmptrapd
+%attr(0755,root,root) %{_bindir}/net-snmp-config*
+%attr(0644,root,root) %{_mandir}/man1/net-snmp-config*.1.*
 
 %files utils
 %{_bindir}/encode_keychange
@@ -559,8 +570,6 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_libdir}/lib*.so
 /usr/include/*
 %attr(0644,root,root) %{_mandir}/man3/*.3.*
-%attr(0755,root,root) %{_bindir}/net-snmp-config*
-%attr(0644,root,root) %{_mandir}/man1/net-snmp-config*.1.*
 
 %files perl
 %{_bindir}/mib2c-update
@@ -608,8 +617,23 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
-* Wed Dec 13 2017 Pavel Zhukov <pzhukov@redhat.com> - 1:5.7.2-28.1
-- Resolves: #1525421 - fix strstr() crash
+* Wed Jan 24 2018 Josef Ridky <jridky@redhat.com> - 1:5.7.2-32
+- Add net-snmp as requirement of net-snmp-devel
+
+* Tue Dec 05 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-31
+- Add missing dependency for net-snmp-perl package
+
+* Thu Nov 30 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-30
+- Revert #1448082 due QA Fail and upstream nonacceptance
+
+* Wed Nov 01 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-29
+- Move net-snmp-config from devel package to general package (#1486733)
+- Fix SCTP parser (#1329338)
+- Fix strstr() crash (#1428609)
+- Add support for TCP and UDP 64 bit counters (#1448082)
+- Fix documentation lack for includeFile, includeDir and includeSearch options (#1464485)
+- Fix wrong usage of structure iterator (#1461666)
+- Fix issue with statistics from autofs (#1501144)
 
 * Wed Apr 26 2017 Josef Ridky <jridky@redhat.com> - 1:5.7.2-28
 - Restored message about duplicate IP address (#1442962)
