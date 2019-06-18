@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    7%{?dist}
+Release:    7%{?dist}.1
 Epoch:      1
 
 License:    BSD
@@ -41,6 +41,7 @@ Patch12:    net-snmp-5.8-autofs-skip.patch
 Patch13:    net-snmp-5.8-usage-exit.patch
 Patch14:    net-snmp-5.8-coverity.patch
 Patch15:    net-snmp-5.8-ipv6-clientaddr.patch
+Patch16:    net-snmp-5.8-agent-of-death.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -181,6 +182,7 @@ rm -r python
 %patch13 -p1 -b .usage-fix
 %patch14 -p1 -b .coverity
 %patch15 -p1 -b .ipv6-clientaddr
+%patch16 -p1 -b .agent-of-death
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -434,6 +436,9 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Fri May 10 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-7.1
+- fix daemon segfault during resend request (#1707530)
+
 * Thu Feb 07 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-7
 - fix address assigning for IPv6 clientaddr option (#1672668)
 
