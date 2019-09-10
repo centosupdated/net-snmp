@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    7%{?dist}.1
+Release:    7%{?dist}.2
 Epoch:      1
 
 License:    BSD
@@ -42,6 +42,7 @@ Patch13:    net-snmp-5.8-usage-exit.patch
 Patch14:    net-snmp-5.8-coverity.patch
 Patch15:    net-snmp-5.8-ipv6-clientaddr.patch
 Patch16:    net-snmp-5.8-agent-of-death.patch
+Patch17:    net-snmp-5.8-trapsink.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -183,6 +184,7 @@ rm -r python
 %patch14 -p1 -b .coverity
 %patch15 -p1 -b .ipv6-clientaddr
 %patch16 -p1 -b .agent-of-death
+%patch17 -p1 -b .trapsink
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -436,6 +438,9 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Mon Aug 12 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-7.2
+- fix issue with trapsink configuration (#1738302)
+
 * Fri May 10 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-7.1
 - fix daemon segfault during resend request (#1707530)
 
