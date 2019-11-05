@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    7%{?dist}.2
+Release:    10%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -438,11 +438,14 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
-* Mon Aug 12 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-7.2
-- fix issue with trapsink configuration (#1738302)
+* Thu Jun 27 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-10
+- fix trapsink port issue (#1677192)
 
-* Fri May 10 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-7.1
-- fix daemon segfault during resend request (#1707530)
+* Fri May 24 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-9
+- rebuild for autoconf
+
+* Tue May 07 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-8
+- fix daemon crash on resend request (#1694047)
 
 * Thu Feb 07 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-7
 - fix address assigning for IPv6 clientaddr option (#1672668)
