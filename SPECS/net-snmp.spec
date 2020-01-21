@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    9%{?dist}
+Release:    12%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -42,6 +42,8 @@ Patch13:    net-snmp-5.8-usage-exit.patch
 Patch14:    net-snmp-5.8-coverity.patch
 Patch15:    net-snmp-5.8-ipv6-clientaddr.patch
 Patch16:    net-snmp-5.8-agent-of-death.patch
+Patch17:    net-snmp-5.8-trapsink.patch
+Patch18:    net-snmp-5.8-flood-messages.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -50,7 +52,7 @@ Requires:        %{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:        %{name}-agent-libs%{?_isa} = %{epoch}:%{version}-%{release}
 BuildRequires:   gcc
 # This is actually needed for the %%triggerun script but Requires(triggerun)
-# is not valid.  We can use %%post because this particular %triggerun script
+# is not valid.  We can use %%post because this particular %%triggerun script
 # should fire just after this package is installed.
 %{?systemd_requires}
 BuildRequires: systemd
@@ -183,6 +185,8 @@ rm -r python
 %patch14 -p1 -b .coverity
 %patch15 -p1 -b .ipv6-clientaddr
 %patch16 -p1 -b .agent-of-death
+%patch17 -p1 -b .trapsink
+%patch18 -p1 -b .flood-messages
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -230,7 +234,7 @@ MIBS="$MIBS ucd-snmp/lmsensorsMib"
     --with-security-modules=tsm  \
     --with-sys-location="Unknown" \
     --with-systemd \
-    --with-temp-file-pattern=/var/run/net-snmp/snmp-tmp-XXXXXX \
+    --with-temp-file-pattern=/run/net-snmp/snmp-tmp-XXXXXX \
     --with-transports="DTLSUDP TLSTCP" \
     --with-sys-contact="root@localhost" <<EOF
 EOF
@@ -436,6 +440,15 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Wed Nov 06 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-12
+- fix tmpfiles path (#1710784)
+
+* Tue Oct 15 2019 Jiri Kucera <jkucera@redhat.com> - 1:5.8-11
+- fix issue with flood messages (#1719350)
+
+* Thu Jun 27 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-10
+- fix trapsink port issue (#1677192)
+
 * Fri May 24 2019 Josef Ridky <jridky@redhat.com> - 1:5.8-9
 - rebuild for autoconf
 
