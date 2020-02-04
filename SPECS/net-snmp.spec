@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 43%{?dist}
+Release: 43%{?dist}.3
 Epoch: 1
 
 License: BSD
@@ -114,6 +114,8 @@ Patch78: net-snmp-5.7.2-traptomail.patch
 Patch79: net-snmp-5.7.2-null-magic.patch
 Patch80: net-snmp-5.7.2-v3-forward.patch
 Patch81: net-snmp-5.7.2-memory.patch
+Patch82: net-snmp-5.7.2-pass_common.patch
+Patch83: net-snmp-5.7.2-SHA-fix.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -348,6 +350,8 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch79 -p1 -b .null-magic
 %patch80 -p1 -b .v3-forward
 %patch81 -p1 -b .memory
+%patch82 -p1 -b .pass_common
+%patch83 -p1 -b .SHA-fix
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -643,6 +647,15 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Mon Dec 02 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-43.3
+- fix sha224 and sha384 declaration check (#1778733)
+
+* Tue Sep 17 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-43.2
+- fix memory leak introduced by trap v3 forwarding fix (#1752778)
+
+* Mon Aug 19 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-43.1
+- fix buffer size in pass_common.c file (#1741925)
+
 * Wed May 22 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-43
 - fix available memory calculation (#1250060)
 

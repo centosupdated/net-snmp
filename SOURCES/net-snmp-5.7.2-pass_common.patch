@@ -1,0 +1,24 @@
+diff -ruNp a/agent/mibgroup/ucd-snmp/pass_common.c b/agent/mibgroup/ucd-snmp/pass_common.c
+--- a/agent/mibgroup/ucd-snmp/pass_common.c	2019-07-23 14:24:40.378049638 +0200
++++ b/agent/mibgroup/ucd-snmp/pass_common.c	2019-07-23 14:26:27.862983889 +0200
+@@ -250,15 +250,15 @@ netsnmp_internal_pass_set_format(char *b
+             sprintf(buf, "string \"\"\n");
+         else if (netsnmp_internal_bin2asc(buf2, var_val_len) ==
+                  (int) var_val_len)
+-            snprintf(buf, sizeof(buf), "string \"%s\"\n", buf2);
++            snprintf(buf, SNMP_MAXBUF, "string \"%s\"\n", buf2);
+         else
+-            snprintf(buf, sizeof(buf), "octet \"%s\"\n", buf2);
+-        buf[ sizeof(buf)-1 ] = 0;
++            snprintf(buf, SNMP_MAXBUF, "octet \"%s\"\n", buf2);
++        buf[ SNMP_MAXBUF-1 ] = 0;
+         break;
+     case ASN_OBJECT_ID:
+         sprint_mib_oid(buf2, (const oid *) var_val, var_val_len/sizeof(oid));
+-        snprintf(buf, sizeof(buf), "objectid \"%s\"\n", buf2);
+-        buf[ sizeof(buf)-1 ] = 0;
++        snprintf(buf, SNMP_MAXBUF, "objectid \"%s\"\n", buf2);
++        buf[ SNMP_MAXBUF-1 ] = 0;
+         break;
+     }
+ }
