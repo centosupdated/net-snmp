@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 43%{?dist}.3
+Release: 47%{?dist}
 Epoch: 1
 
 License: BSD
@@ -114,8 +114,13 @@ Patch78: net-snmp-5.7.2-traptomail.patch
 Patch79: net-snmp-5.7.2-null-magic.patch
 Patch80: net-snmp-5.7.2-v3-forward.patch
 Patch81: net-snmp-5.7.2-memory.patch
-Patch82: net-snmp-5.7.2-pass_common.patch
-Patch83: net-snmp-5.7.2-SHA-fix.patch
+Patch82: net-snmp-5.7.2-glusterfs.patch
+Patch83: net-snmp-5.7.2-ifTable-interface_fadeout.patch
+Patch84: net-snmp-5.7.2-icmp.patch
+Patch85: net-snmp-5.7.2-pass_common.patch
+Patch86: net-snmp-5.7.2-CVE-2018-18066.patch
+Patch87: net-snmp-5.7.2-counter64.patch
+Patch88: net-snmp-5.7.2-SHA-fix.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -350,8 +355,13 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch79 -p1 -b .null-magic
 %patch80 -p1 -b .v3-forward
 %patch81 -p1 -b .memory
-%patch82 -p1 -b .pass_common
-%patch83 -p1 -b .SHA-fix
+%patch82 -p1 -b .glusterfs
+%patch83 -p1 -b .interface-fadeout
+%patch84 -p1 -b .icmp
+%patch85 -p1 -b .pass_common
+%patch86 -p1 -b .CVE-2018-18066
+%patch87 -p1 -b .counter64
+%patch88 -p1 -b .SHA-fix
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -647,14 +657,24 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
-* Mon Dec 02 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-43.3
-- fix sha224 and sha384 declaration check (#1778733)
+* Mon Dec 09 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-47
+- revert calculation of free space (#1779609)
 
-* Tue Sep 17 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-43.2
-- fix memory leak introduced by trap v3 forwarding fix (#1752778)
+* Mon Dec 02 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-46
+- fix sha224 and sha384 declaration check (#1774693)
 
-* Mon Aug 19 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-43.1
-- fix buffer size in pass_common.c file (#1741925)
+* Tue Sep 17 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-45
+- fix memory leak introduced by fix of snmp v3 traps forwarding (#1751195)
+
+* Wed Aug 14 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-44
+- add support for glusterfs (#1316386)
+- change services to start after network-online.target (#1388118)
+- fix interface fadeout configuration (#1547355)
+- fix scanf pattern for ICMP stats (#1693547)
+- change buffer size in pass_common.c file (#1695363 and #1731357)
+- remove initial whitespace reading from scanf pattern of /sys/dev/block/../stat file (#1700494)
+- fix for CVE-2018-18066 (#1638911)
+- add Counter64 support for UCD-SNMP-MIB (#1703752)
 
 * Wed May 22 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-43
 - fix available memory calculation (#1250060)

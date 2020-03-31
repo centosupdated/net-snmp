@@ -1,6 +1,6 @@
-diff -ruNp a/agent/mibgroup/ucd-snmp/pass_common.c b/agent/mibgroup/ucd-snmp/pass_common.c
---- a/agent/mibgroup/ucd-snmp/pass_common.c	2019-07-23 14:24:40.378049638 +0200
-+++ b/agent/mibgroup/ucd-snmp/pass_common.c	2019-07-23 14:26:27.862983889 +0200
+diff -urNp old/agent/mibgroup/ucd-snmp/pass_common.c new/agent/mibgroup/ucd-snmp/pass_common.c
+--- old/agent/mibgroup/ucd-snmp/pass_common.c	2019-04-03 11:09:47.957025775 +0200
++++ new/agent/mibgroup/ucd-snmp/pass_common.c	2019-04-03 11:27:04.133155491 +0200
 @@ -250,15 +250,15 @@ netsnmp_internal_pass_set_format(char *b
              sprintf(buf, "string \"\"\n");
          else if (netsnmp_internal_bin2asc(buf2, var_val_len) ==

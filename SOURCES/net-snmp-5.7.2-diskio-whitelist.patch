@@ -315,7 +315,7 @@ diff -up net-snmp-5.7.2/agent/mibgroup/ucd-snmp/diskio.c.test net-snmp-5.7.2/age
 +        pTemp->major = disks[i].major;
 +        pTemp->minor = disks[i].minor;
 +        strlcpy( pTemp->name, disks[i].shortname, sizeof(pTemp->name) - 1 );
-+        if (sscanf (buffer, "%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu\n",
++        if (sscanf (buffer, "%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu%*[ \n\t]%lu\n",
 +                &pTemp->rio, &pTemp->rmerge, &pTemp->rsect, &pTemp->ruse,
 +                &pTemp->wio, &pTemp->wmerge, &pTemp->wsect, &pTemp->wuse,
 +                &pTemp->running, &pTemp->use, &pTemp->aveq) != 11)
