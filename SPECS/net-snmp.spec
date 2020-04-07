@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    12%{?dist}
+Release:    12%{?dist}.1
 Epoch:      1
 
 License:    BSD
@@ -44,6 +44,8 @@ Patch15:    net-snmp-5.8-ipv6-clientaddr.patch
 Patch16:    net-snmp-5.8-agent-of-death.patch
 Patch17:    net-snmp-5.8-trapsink.patch
 Patch18:    net-snmp-5.8-flood-messages.patch
+Patch19:    net-snmp-5.8-v3-forward.patch
+Patch20:    net-snmp-5.8-sec-counter.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -187,6 +189,8 @@ rm -r python
 %patch16 -p1 -b .agent-of-death
 %patch17 -p1 -b .trapsink
 %patch18 -p1 -b .flood-messages
+%patch19 -p1 -b .v3-forward
+%patch20 -p1 -b .sec-counter
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -222,7 +226,7 @@ MIBS="$MIBS ucd-snmp/lmsensorsMib"
     --enable-mfd-rewrites \
     --enable-ucd-snmp-compatibility \
     --sysconfdir=%{_sysconfdir} \
-    --with-cflags="$RPM_OPT_FLAGS -D_RPM_4_4_COMPAT" \
+    --with-cflags="$RPM_OPT_FLAGS" \
     --with-ldflags="-Wl,-z,relro -Wl,-z,now" \
     --with-logfile="/var/log/snmpd.log" \
     --with-mib-modules="$MIBS" \
@@ -440,6 +444,10 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Mon Mar 16 2020 Josef Ridky <jridky@redhat.com> - 1:5.8-12.1
+- fix double free or corruption error caused by freeing security context (#1802055)
+- remove deprecated CFLAG
+
 * Wed Oct 16 2019 Jiri Kucera <jkucera@redhat.com> - 1:5.8-12
 - rebuild to ensure correct disttag (#1755359)
 
