@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 45%{?dist}
+Release: 48%{?dist}
 Epoch: 1
 
 License: BSD
@@ -120,6 +120,8 @@ Patch84: net-snmp-5.7.2-icmp.patch
 Patch85: net-snmp-5.7.2-pass_common.patch
 Patch86: net-snmp-5.7.2-CVE-2018-18066.patch
 Patch87: net-snmp-5.7.2-counter64.patch
+Patch88: net-snmp-5.7.2-SHA-fix.patch
+Patch89: net-snmp-5.7.2-sec-counter.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -360,6 +362,8 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch85 -p1 -b .pass_common
 %patch86 -p1 -b .CVE-2018-18066
 %patch87 -p1 -b .counter64
+%patch88 -p1 -b .SHA-fix
+%patch89 -p1 -b .sec-counter
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -655,6 +659,15 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Wed Mar 11 2020 Josef Ridky <jridky@redhat.com> - 1:5.7.2-48
+- fix crash due of double-free of security context (#1809076)
+
+* Mon Dec 09 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-47
+- revert calculation of free space (#1779609)
+
+* Mon Dec 02 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-46
+- fix sha224 and sha384 declaration check (#1774693)
+
 * Tue Sep 17 2019 Josef Ridky <jridky@redhat.com> - 1:5.7.2-45
 - fix memory leak introduced by fix of snmp v3 traps forwarding (#1751195)
 
