@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    15%{?dist}
+Release:    16%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -49,14 +49,13 @@ Patch20:    net-snmp-5.8-sec-counter.patch
 Patch21:    net-snmp-5.8-proxy-getnext.patch
 Patch22:    net-snmp-5.8-dskTable-dynamic.patch
 Patch23:    net-snmp-5.8-expand-SNMPCONFPATH.patch
-Patch24:    net-snmp-5.8-licensing.patch
-Patch25:    net-snmp-5.8-duplicate-ipAddress.patch
-Patch26:    net-snmp-5.8-memory-reporting.patch
-Patch27:    net-snmp-5.8-man-page.patch
-Patch28:    net-snmp-5.8-ipAddress-faster-load.patch
-Patch29:    net-snmp-5.8-rpm-memory-leak.patch
-Patch30:    net-snmp-5.8-sec-memory-leak.patch
-Patch31:    net-snmp-5.8-aes-config.patch
+Patch24:    net-snmp-5.8-duplicate-ipAddress.patch
+Patch25:    net-snmp-5.8-memory-reporting.patch
+Patch26:    net-snmp-5.8-man-page.patch
+Patch27:    net-snmp-5.8-ipAddress-faster-load.patch
+Patch28:    net-snmp-5.8-rpm-memory-leak.patch
+Patch29:    net-snmp-5.8-sec-memory-leak.patch
+Patch30:    net-snmp-5.8-aes-config.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -205,14 +204,13 @@ rm -r python
 %patch21 -p1 -b .proxy-getnext
 %patch22 -p1 -b .dskTable-dynamic
 %patch23 -p1 -b .expand-SNMPCONFPATH
-%patch24 -p1
-%patch25 -p1 -b .duplicate-ipAddress
-%patch26 -p1 -b .memory-reporting
-%patch27 -p1 -b .man-page
-%patch28 -p1 -b .ipAddress-faster-load
-%patch29 -p1 -b .rpm-memory-leak
-%patch30 -p1 -b .sec-memory-leak
-%patch31 -p1 -b .aes-config
+%patch24 -p1 -b .duplicate-ipAddress
+%patch25 -p1 -b .memory-reporting
+%patch26 -p1 -b .man-page
+%patch27 -p1 -b .ipAddress-faster-load
+%patch28 -p1 -b .rpm-memory-leak
+%patch29 -p1 -b .sec-memory-leak
+%patch30 -p1 -b .aes-config
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -467,6 +465,9 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Thu Jul 16 2020 Josef Ridky <jridky@redhat.com> - 1:5.8-16
+- remove file due licensing issues (#1690936)
+
 * Wed Jun 10 2020 Josef Ridky <jridky@redhat.com> - 1:5.8-15
 - proxied OIDs unspecified in proxy statement in snmpd.conf (#1658134)
 - UCD-SNMP-MIB::dskTable doesn't update dynamically (#1658185)
