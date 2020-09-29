@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 48%{?dist}.1
+Release: 49%{?dist}
 Epoch: 1
 
 License: BSD
@@ -123,6 +123,8 @@ Patch87: net-snmp-5.7.2-counter64.patch
 Patch88: net-snmp-5.7.2-SHA-fix.patch
 Patch89: net-snmp-5.7.2-sec-counter.patch
 Patch90: net-snmp-5.7.2-memory-leak.patch
+Patch91: net-snmp-5.7.2-flood-messages.patch
+Patch92: net-snmp-5.7.2-proc-whitespace.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -213,6 +215,7 @@ Summary: The perl NET-SNMP module and the mib2c tool
 Requires: %{name} = %{epoch}:%{version}-%{release}
 Requires: %{name}-libs = %{epoch}:%{version}-%{release}, perl
 Requires: %{name}-agent-libs = %{epoch}:%{version}-%{release}
+Requires: %{name}-devel = %{epoch}:%{version}-%{release}
 BuildRequires: perl
 
 %description perl
@@ -366,6 +369,8 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch88 -p1 -b .SHA-fix
 %patch89 -p1 -b .sec-counter
 %patch90 -p1 -b .memory-leak
+%patch91 -p1 -b .flood-messages
+%patch92 -p1 -b .proc-whitespace
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -598,8 +603,6 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_unitdir}/snmp*
 %config(noreplace) %{_sysconfdir}/sysconfig/snmpd
 %config(noreplace) %{_sysconfdir}/sysconfig/snmptrapd
-%attr(0755,root,root) %{_bindir}/net-snmp-config*
-%attr(0644,root,root) %{_mandir}/man1/net-snmp-config*.1.*
 
 %files utils
 %{_bindir}/encode_keychange
@@ -614,6 +617,8 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_libdir}/lib*.so
 /usr/include/*
 %attr(0644,root,root) %{_mandir}/man3/*.3.*
+%attr(0755,root,root) %{_bindir}/net-snmp-config*
+%attr(0644,root,root) %{_mandir}/man1/net-snmp-config*.1.*
 
 %files perl
 %{_bindir}/mib2c-update
@@ -661,8 +666,11 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
-* Wed May 06 2020 Josef Ridky <jridky@redhat.com> - 1:5.7.2-48.1
-- add missing part of memory leak patch (#1832224)
+* Thu Jun 04 2020 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49
+- add missing part of memory leak patch (#1794168)
+- fix if_inet6 messages floood (#1765449)
+- revert bz#1486733 (#1771050)
+- fix issue for process status when process name contains whitespace (#1782180)
 
 * Wed Mar 11 2020 Josef Ridky <jridky@redhat.com> - 1:5.7.2-48
 - fix crash due of double-free of security context (#1809076)
