@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 49%{?dist}
+Release: 49%{?dist}.1
 Epoch: 1
 
 License: BSD
@@ -125,6 +125,7 @@ Patch89: net-snmp-5.7.2-sec-counter.patch
 Patch90: net-snmp-5.7.2-memory-leak.patch
 Patch91: net-snmp-5.7.2-flood-messages.patch
 Patch92: net-snmp-5.7.2-proc-whitespace.patch
+Patch93: net-snmp-5.7.2-CVE-2020-15862.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -371,6 +372,7 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch90 -p1 -b .memory-leak
 %patch91 -p1 -b .flood-messages
 %patch92 -p1 -b .proc-whitespace
+%patch93 -p1 -b .CVE-2020-15862
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -666,6 +668,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Wed Nov 11 2020 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49.1
+- fix CVE-2020-15862 (#1875496)
+
 * Thu Jun 04 2020 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49
 - add missing part of memory leak patch (#1794168)
 - fix if_inet6 messages floood (#1765449)
