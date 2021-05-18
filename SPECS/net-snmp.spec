@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    18%{?dist}.1
+Release:    20%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -58,6 +58,10 @@ Patch29:    net-snmp-5.8-sec-memory-leak.patch
 Patch30:    net-snmp-5.8-aes-config.patch
 Patch31:    net-snmp-5.7.2-CVE-2020-15862.patch
 Patch32:    net-snmp-5.8-bulk.patch
+Patch33:    net-snmp-5.8-clientaddr-error-message.patch
+Patch34:    net-snmp-5.8-ipv6-disabled.patch
+Patch35:    net-snmp-5.8-empty-passphrase.patch
+Patch36:    net-snmp-5.8-asn-parse-nlength.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -215,6 +219,10 @@ rm -r python
 %patch30 -p1 -b .aes-config
 %patch31 -p1 -b .CVE-2020-15862
 %patch32 -p1 -b .bulk
+%patch33 -p1 -b .clientaddr-error-message
+%patch34 -p1 -b .ipv6-disabled
+%patch35 -p1 -b .empty-passphrase
+%patch36 -p1 -b .asn-parse-nlength
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -469,12 +477,20 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
-* Tue Dec 01 2020 Josef Ridky <jridky@redhat.com> - 1:5.8-18.1
-- revert permission of config files to 600 (#1902662)
+* Tue Jan 05 2021 Josef Ridky <jridky@redhat.com> - 1:5.8-20
+- fix issue with parsing of long traps (#1912242)
+- modify fix for #1877375
+
+* Tue Dec 01 2020 Josef Ridky <jridky@redhat.com> - 1:5.8-19
+- revert permission of config files to 600 (#1601060)
+- fix error message when the address specified by clientaddr option
+  is wrong or cannot be bound (#1877375)
+- log error with /proc/net/if_inet6 only when IPv6 is enabled (#1824367)
+- fix issue with quoting empty passphrase (#1817225)
 
 * Wed Nov 11 2020 Josef Ridky <jridky@redhat.com> - 1:5.8-18
-- fix CVE-2020-15862 (#1886100)
-- fix bulk responses for invalid PID (#1896760)
+- fix CVE-2020-15862 (#1875497)
+- fix bulk responses for invalid PID (#1817190)
 
 * Tue Aug 11 2020 Josef Ridky <jridky@redhat.com> - 1:5.8-17
 - add math library in LDFLAGS (#1846252)
