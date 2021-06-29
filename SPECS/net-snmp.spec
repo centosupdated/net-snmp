@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    21%{?dist}
+Release:    22%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -67,6 +67,7 @@ Patch38:    net-snmp-5.8-digest-from-ECC.patch
 Patch39:    net-snmp-5.8-broken-errmsg.patch
 Patch40:    net-snmp-5.8-intermediate-certs.patch
 Patch41:    net-snmp-5.8-fix-cert-crash.patch
+Patch42:    net-snmp-5.8-engine-id.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -233,6 +234,7 @@ rm -r python
 %patch39 -p1 -b .broken-errmsg
 %patch40 -p1 -b .intermediate-certs
 %patch41 -p1 -b .fix-cert-crash
+%patch42 -p1 -b .engine-id
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -487,6 +489,9 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Mon Jun 28 2021 Josef Ridky <jridky@redhat.com> - 1:5.8-22
+- update engineTime when sending traps (#1973252)
+
 * Wed Jun 09 2021 Josef Ridky <jridky@redhat.com> - 1:5.8-21
 - prevent parsing IP address twice (#1768908)
 - add support for digests detected from ECC certs (#1919714)
