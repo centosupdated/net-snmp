@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    20%{?dist}
+Release:    22%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -62,6 +62,12 @@ Patch33:    net-snmp-5.8-clientaddr-error-message.patch
 Patch34:    net-snmp-5.8-ipv6-disabled.patch
 Patch35:    net-snmp-5.8-empty-passphrase.patch
 Patch36:    net-snmp-5.8-asn-parse-nlength.patch
+Patch37:    net-snmp-5.8-double-IP-parsing.patch
+Patch38:    net-snmp-5.8-digest-from-ECC.patch
+Patch39:    net-snmp-5.8-broken-errmsg.patch
+Patch40:    net-snmp-5.8-intermediate-certs.patch
+Patch41:    net-snmp-5.8-fix-cert-crash.patch
+Patch42:    net-snmp-5.8-engine-id.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -223,6 +229,12 @@ rm -r python
 %patch34 -p1 -b .ipv6-disabled
 %patch35 -p1 -b .empty-passphrase
 %patch36 -p1 -b .asn-parse-nlength
+%patch37 -p1 -b .double-IP-parsing
+%patch38 -p1 -b .digest-from-ECC
+%patch39 -p1 -b .broken-errmsg
+%patch40 -p1 -b .intermediate-certs
+%patch41 -p1 -b .fix-cert-crash
+%patch42 -p1 -b .engine-id
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -477,6 +489,16 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Mon Jun 28 2021 Josef Ridky <jridky@redhat.com> - 1:5.8-22
+- update engineTime when sending traps (#1973252)
+
+* Wed Jun 09 2021 Josef Ridky <jridky@redhat.com> - 1:5.8-21
+- prevent parsing IP address twice (#1768908)
+- add support for digests detected from ECC certs (#1919714)
+- fix broken ErrorMsg at ucd-snmp (#1933150)
+- add support for intermediate certs (#1914656)
+- fix crash of certs with longer extension (#1908718)
+
 * Tue Jan 05 2021 Josef Ridky <jridky@redhat.com> - 1:5.8-20
 - fix issue with parsing of long traps (#1912242)
 - modify fix for #1877375
