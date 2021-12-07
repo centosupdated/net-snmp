@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.9.1
-Release:    4%{?dist}
+Release:    7%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -498,6 +498,16 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Wed Oct 13 2021 Josef Ridky <jridky@redhat.com> - 1:5.9.1-7
+- fix FTBFS due of OpenSSL update (#2001430)
+
+* Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1:5.9.1-6
+- Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
+  Related: rhbz#1991688
+
+* Fri Aug  6 2021 Florian Weimer <fweimer@redhat.com> - 1:5.9.1-5
+- Rebuild to pick up new build flags from redhat-rpm-config (#1984652)
+
 * Mon Jul 19 2021 Josef Ridky <jridky@redhat.com> - 1:5.9.1-4
 - fix UseNumeric in Python library (#1970938)
 
