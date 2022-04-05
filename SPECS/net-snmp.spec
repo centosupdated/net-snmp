@@ -4,14 +4,14 @@
 %{!?netsnmp_check: %global netsnmp_check 1}
 
 # allow compilation on Fedora 11 and older
-%{!?python_sitearch: %global python_sitearch %(%{__python} -c "from distutils.sysconfig import get_python_lib; print get_python_lib(1)")}
+%{!?python2_sitearch: %global python2_sitearch %(%{__python2} -c "from distutils.sysconfig import get_python_lib; print get_python_lib(1)")}
 # Arches on which we need to prevent arch conflicts on net-snmp-config.h
 %global multilib_arches %{ix86} ia64 ppc ppc64 s390 s390x x86_64 sparc sparcv9 sparc64
 
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 49%{?dist}.1
+Release: 49%{?dist}.2
 Epoch: 1
 
 License: BSD
@@ -126,6 +126,7 @@ Patch90: net-snmp-5.7.2-memory-leak.patch
 Patch91: net-snmp-5.7.2-flood-messages.patch
 Patch92: net-snmp-5.7.2-proc-whitespace.patch
 Patch93: net-snmp-5.7.2-CVE-2020-15862.patch
+Patch94: net-snmp-5.7.2-bulk.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -373,6 +374,7 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch91 -p1 -b .flood-messages
 %patch92 -p1 -b .proc-whitespace
 %patch93 -p1 -b .CVE-2020-15862
+%patch94 -p1 -b .bulk
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -436,7 +438,7 @@ find perl/blib -type f -name "*.so" -print -exec chrpath --delete {} \;
 
 # compile python module
 pushd python
-%{__python} setup.py --basedir="../" build
+%{__python2} setup.py --basedir="../" build
 popd
 
 
@@ -502,7 +504,7 @@ install -m 644 local/mib2c.*.conf ${RPM_BUILD_ROOT}%{_datadir}/snmp
 
 # install python module
 pushd python
-%{__python} setup.py --basedir=.. install -O1 --skip-build --root $RPM_BUILD_ROOT 
+%{__python2} setup.py --basedir=.. install -O1 --skip-build --root $RPM_BUILD_ROOT 
 popd
 
 find $RPM_BUILD_ROOT -name '*.so' | xargs chmod 0755
@@ -641,7 +643,7 @@ rm -rf ${RPM_BUILD_ROOT}
 
 %files python
 %doc python/README
-%{python_sitearch}/*
+%{python2_sitearch}/*
 
 %files gui
 %{_bindir}/tkmib
@@ -668,6 +670,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Mon Mar 07 2022 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49.2
+- fix send response: Too long error (#2008696)
+
 * Wed Nov 11 2020 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49.1
 - fix CVE-2020-15862 (#1875496)
 
