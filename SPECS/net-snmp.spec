@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    25%{?dist}
+Release:    26%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -71,6 +71,7 @@ Patch42:    net-snmp-5.8-engine-id.patch
 Patch43:    net-snmp-5.8-certs.patch
 Patch44:    net-snmp-5.8-util-fix.patch
 Patch45:    net-snmp-5.8-deleted-iface.patch
+Patch46:    net-snmp-5.8-memleak-backport.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -241,6 +242,7 @@ rm -r python
 %patch43 -p1 -b .certs
 %patch44 -p1 -b .utils
 %patch45 -p1 -b .ifaces
+%patch46 -p1 -b .memleak-backport
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -495,6 +497,9 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
+* Mon Oct 17 2022 Josef Ridky <jridky@redhat.com> - 1:5.8-26
+- backport two memory leaks from upstream (#2134635)
+
 * Mon Feb 21 2022 Josef Ridky <jridky@redhat.com> - 1:5.8-25
 - fix segfault with error on subcontainer (#2051370)
 
