@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.9.1
-Release:    7%{?dist}.1
+Release:    9%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -52,6 +52,8 @@ Patch22:    net-snmp-5.9-ECC-cert.patch
 Patch23:    net-snmp-5.9-intermediate-certs.patch
 Patch24:    net-snmp-5.9-twice-IP-parsing.patch
 Patch25:    net-snmp-5.9-openssl-3.0.patch
+Patch26:    net-snmp-5.9-CVE-2022-44792-44793.patch
+Patch27:    net-snmp-5.9-ipv6-disable-leak.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -229,6 +231,8 @@ cp %{SOURCE10} .
 %patch23 -p1 -b .intermediate-certs
 %patch24 -p1 -b .twice-IP-parsing
 %patch25 -p1 -b .openssl-3-0
+%patch26 -p1
+%patch27 -p1 -b .ipv6-disable-leak
 
 %patch101 -p1 -b .modern-rpm-api
 %patch102 -p1
@@ -498,8 +502,12 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
-* Tue Apr 19 2022 Josef Ridky <jridky@redhat.com> - 1:5.9.1-7.1
-- fix default snmpd.conf file content (#2075537)
+* Wed Feb 15 2023 Josef Ridky <jridky@redhat.com> - 1:5.9.1-9
+- fix CVE-2022-44792 and CVE-2022-44793 (#2141902) and (#2141906)
+- fix memory leak when ipv6 disable set to 1 (#2151540)
+
+* Thu Apr 07 2022 Josef Ridky <jridky@redhat.com> - 1:5.9.1-8
+- fix default snmpd.conf file content (#2067954)
 
 * Wed Oct 13 2021 Josef Ridky <jridky@redhat.com> - 1:5.9.1-7
 - fix FTBFS due of OpenSSL update (#2001430)
