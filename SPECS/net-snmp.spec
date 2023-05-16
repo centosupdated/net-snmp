@@ -10,7 +10,7 @@
 Summary:    A collection of SNMP protocol tools and libraries
 Name:       net-snmp
 Version:    5.8
-Release:    25%{?dist}.1
+Release:    27%{?dist}
 Epoch:      1
 
 License:    BSD
@@ -72,6 +72,10 @@ Patch43:    net-snmp-5.8-certs.patch
 Patch44:    net-snmp-5.8-util-fix.patch
 Patch45:    net-snmp-5.8-deleted-iface.patch
 Patch46:    net-snmp-5.8-memleak-backport.patch
+Patch47:    net-snmp-5.8-dev-mem-leak.patch
+Patch48:    net-snmp-5.8-CVE-2022-44792-44793.patch
+Patch49:    net-snmp-5.8-ipv6-disable-leak.patch
+Patch50:    net-snmp-5.8-proxy-time-out.patch
 
 # Modern RPM API means at least EL6
 Patch101:   net-snmp-5.8-modern-rpm-api.patch
@@ -243,6 +247,10 @@ rm -r python
 %patch44 -p1 -b .utils
 %patch45 -p1 -b .ifaces
 %patch46 -p1 -b .memleak-backport
+%patch47 -p1 -b .dev-mem-leak
+%patch48 -p1 
+%patch49 -p1 -b .ipv6-disable-leak
+%patch50 -p1 -b .proxy-time-out
 
 %patch101 -p1 -b .modern-rpm-api
 
@@ -497,8 +505,14 @@ LD_LIBRARY_PATH=%{buildroot}/%{_libdir} make test
 %{_libdir}/libnetsnmptrapd*.so.%{soname}*
 
 %changelog
-* Tue Oct 18 2022 Josef Ridky <jridky@redhat.com> - 1:5.8-25.1
-- backport memory leak fixes (#2134764)
+* Tue Jan 31 2023 Josef Ridky <jridky@redhat.com> - 1:5.8-27
+- fix memory leak due of proc file creating (#2105957)
+- fix CVE-2022-44792 and CVE-2022-44793 (#2141901) and (#2141905)
+- fix memory leak when ipv6 disable set to 1 (#2151537)
+- fix proxy timeout issue (#2160723)
+
+* Mon Oct 17 2022 Josef Ridky <jridky@redhat.com> - 1:5.8-26
+- backport two memory leaks from upstream (#2134635)
 
 * Mon Feb 21 2022 Josef Ridky <jridky@redhat.com> - 1:5.8-25
 - fix segfault with error on subcontainer (#2051370)
