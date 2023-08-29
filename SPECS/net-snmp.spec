@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 49%{?dist}.2
+Release: 49%{?dist}.3
 Epoch: 1
 
 License: BSD
@@ -127,6 +127,7 @@ Patch91: net-snmp-5.7.2-flood-messages.patch
 Patch92: net-snmp-5.7.2-proc-whitespace.patch
 Patch93: net-snmp-5.7.2-CVE-2020-15862.patch
 Patch94: net-snmp-5.7.2-bulk.patch
+Patch95: net-snmp-5.7.2-sendmsg-error-code.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -375,6 +376,7 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch92 -p1 -b .proc-whitespace
 %patch93 -p1 -b .CVE-2020-15862
 %patch94 -p1 -b .bulk
+%patch95 -p1 -b .sendmsg-error-code
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -670,6 +672,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Thu Aug 10 2023 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49.3
+- fix sendmsg error code for new kernel (#2229858)
+
 * Mon Mar 07 2022 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49.2
 - fix send response: Too long error (#2008696)
 
