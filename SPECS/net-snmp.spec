@@ -11,7 +11,7 @@
 Summary: A collection of SNMP protocol tools and libraries
 Name: net-snmp
 Version: 5.7.2
-Release: 49%{?dist}.3
+Release: 49%{?dist}.4
 Epoch: 1
 
 License: BSD
@@ -128,6 +128,7 @@ Patch92: net-snmp-5.7.2-proc-whitespace.patch
 Patch93: net-snmp-5.7.2-CVE-2020-15862.patch
 Patch94: net-snmp-5.7.2-bulk.patch
 Patch95: net-snmp-5.7.2-sendmsg-error-code.patch
+Patch96: net-snmp-5.7.2-wrong-passphrase.patch
 
 Requires(post): chkconfig
 Requires(preun): chkconfig
@@ -377,6 +378,7 @@ The net-snmp-sysvinit package provides SysV init scripts for Net-SNMP daemons.
 %patch93 -p1 -b .CVE-2020-15862
 %patch94 -p1 -b .bulk
 %patch95 -p1 -b .sendmsg-error-code
+%patch96 -p1 -b .wrong-passphrase
 
 %ifarch sparc64 s390 s390x
 # disable failing test - see https://bugzilla.redhat.com/show_bug.cgi?id=680697
@@ -672,6 +674,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_initrddir}/snmptrapd
 
 %changelog
+* Tue Jan 09 2024 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49.4
+- fix a crash triggered by a wrong passphrase (RHEL-2882)
+
 * Thu Aug 10 2023 Josef Ridky <jridky@redhat.com> - 1:5.7.2-49.3
 - fix sendmsg error code for new kernel (#2229858)
 
